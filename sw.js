@@ -1,9 +1,9 @@
 /* Bump VERSION for every release that changes ANY precached file. */
-const VERSION='2.1.0-private';
+const VERSION='2.1.0-private-flat';
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='quality-v2:'+SCOPE.pathname+':';
 const CACHE=PREFIX+VERSION;
-const PATHS=['./','index.html','style.css','bank-import.js','bootstrap.js','core.js','app.js','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'];
+const PATHS=['./','index.html','style.css','bank-import.js','bootstrap.js','core.js','app.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const URLS=PATHS.map(p=>new URL(p,SCOPE).href);
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(URLS.map(u=>new Request(u,{cache:'reload'})))));
